@@ -1,6 +1,6 @@
 // Newest version when there's signal, the saved copy when there isn't.
-const C = "rt-1", FONT = /fonts\.(googleapis|gstatic)\.com$/;
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "style.css", "store.js", "app-1.js", "app-2.js"]))) });
+const C = "rt-2", FONT = /fonts\.(googleapis|gstatic)\.com$/;
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "style.css", "names.css", "store.js", "app-1.js", "app-2.js"]))) });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url), mine = u.origin === location.origin;
