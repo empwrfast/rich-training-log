@@ -66,7 +66,7 @@ function gate(why) {
   if (g) { if (why) g.querySelector("[role=status]").textContent = MSG[why] || MSG.http; return }
   g = document.createElement("div"); g.id = "gate";
   g.innerHTML = '<form><h2>Open Your Log</h2><p>Paste your private key once. This phone remembers it.</p><label for="gk">GitHub key</label><input id="gk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="big">Open my log</button><p role="status"></p></form>';
-  const logo = document.querySelector("header svg[aria-label^=EMPWR]"); if (logo) { const l = logo.cloneNode(true); l.style.cssText = "width:130px;height:auto;display:block;margin-bottom:10px"; g.querySelector("form").prepend(l) }
+  const logo = document.querySelector("header .logo svg"); if (logo) { const l = logo.cloneNode(true); l.style.cssText = "width:130px;height:auto;display:block;margin-bottom:10px"; g.querySelector("form").prepend(l) }
   document.body.append(g);
   if (why) g.querySelector("[role=status]").textContent = MSG[why] || MSG.http;
   g.querySelector("form").onsubmit = async e => {
