@@ -8,6 +8,15 @@ const arms=(sh)=>({t:"Arms",sup:"One set of each, short rest, then go again. 3 r
  {id:"tri",n:"Triceps Pressdown",rx:"3 x 10 to 15",sets:3,alts:["Rope Overhead Extension","VOLTRA Single Arm Extension"]},
  {id:"sh",n:sh,rx:"3 x 12 to 15",sets:3,alts:["Lateral Raise","Rear Delt Fly","Cable Y Raise"]}]});
 const MAIN="Work up to a heavy set of 4 to 6, then back off or rep out",QUIET="3 to 4 x 12 to 15, light, 4 reps left in the tank. Breathe out on the way up, never hold your breath";
+/* Run Prep: Dr Alex Natera's run specific isometrics. Doses are from his in season week, spread over three days, and move up with the Run Back stage. t = seconds or reps a set, p = effort out of 10 */
+const CUE={ankle:"Smith bar locked on the pins, ball of the foot under it, knee straight, ankle at 90",knee:"Bar locked lower, one leg, knee bent about 45, whole foot down",hip:"On your back, heel on a box, hips just off the floor, push up into something that won't move"};
+const PUSH=(id,j,t,p,g,long)=>({id,j,n:j[0].toUpperCase()+j.slice(1)+" Iso Push"+(long?", Long":""),sets:t.length,t,p,g,rx:"Each leg: "+t.map((x,i)=>x+" s at "+p[i]*10+"%").join(", ")+". "+CUE[j],q:"20 s at 4 out of 10, each leg. Keep breathing",alts:[]});
+const HOLDS=()=>[{id:"ra",n:"Ankle Iso Hold",f:LS,sets:3,t:[10,10,10],g:30,rx:"Each leg: 2 x 10 s, a bit heavier each round. "+CUE.ankle.replace("locked on the pins","off the pins"),q:"2 x 10 s each leg, bodyweight",alts:["Smith Calf Iso Hold"]},{id:"rh",n:"Hip Iso Hold, Long",f:LS,sets:3,t:[20,15,10],g:60,rx:"Each leg: 2 x 20 s, 2 x 15 s, 2 x 10 s, a bit heavier each round. On your back, heel up on a box, leg nearly straight, hips up and still",q:"2 x 15 s each leg, bodyweight",alts:["Long Lever Hamstring Hold"]}];
+const RP={mon:s=>s<1?[PUSH("ra","ankle",[40,35],[5,6],15,1),PUSH("rk","knee",[40,35],[5,6],15,1),PUSH("rh","hip",[40,30],[5,6],60,1)]:[PUSH("ra","ankle",[40,35,30],[5,6,7],15,1),PUSH("rk","knee",[40,35,30],[5,6,7],15,1),PUSH("rh","hip",[40,30,20],[5,6,7],60,1)],
+ thu:s=>s<1?HOLDS():s<2?[PUSH("ra","ankle",[5,4,3],[8,8.5,9],30),PUSH("rk","knee",[5,4,3],[8,8.5,9],30),PUSH("rh","hip",[5,4,3],[8,8.5,9],60)]:[PUSH("ra","ankle",[5,4,3],[8,8.5,9],30),{id:"ras",n:"Ankle Iso Switch",f:LR,sets:3,t:[6,5,4],g:30,rx:"6, then 5, then 4 switches, a bit heavier each round. Strike down fast into the same spot and stick it. The ankle doesn't give",q:"3 slow switches, bodyweight",alts:["Smith Iso Switch"]},PUSH("rh","hip",[5,4,3],[8,8.5,9],30),{id:"rhs",n:"Hip Iso Switch",f:LR,sets:3,t:[4,3,2],g:60,rx:"4, then 3, then 2 switches, a bit heavier each round. Hips stay up and level while the legs trade",q:"3 slow switches, bodyweight",alts:[]}],
+ sun:s=>s<1?[]:s<2?HOLDS():["ankle","knee"].map((j,i)=>({id:i?"rk":"ra",n:j[0].toUpperCase()+j.slice(1)+" Iso Push, Rapid",f:["","reps"],sets:3,t:[3,2,1],g:30,rx:"Each leg: 3, then 2, then 1 push. Hit it as fast and hard as you can for 1 s, then let go. "+CUE[j],q:"Leave these out on a light day",b:1,alts:[]}))};
+const RPS={mon:"Ankle, knee, hip on both legs, then go again. Smooth and steady, breathe the whole time. Nothing here is a max",thu:"One set of each on both legs, rest, repeat. Fresh legs, before the heavy lift",sun:"One set of each on both legs, rest, repeat. First thing, while you're fresh"};
+const prep=k=>({t:"Run Prep",first:1,core:1,sup:RPS[k],get ex(){return RP[k](cfg.stage||0)}});
 const D={
 sun:{d:"Sun",n:"Leg Day",s:"Squat or lunge pattern first",b:[
  {t:"Isos And Pulses",opt:1,sup:"First, while you're fresh",ex:[{id:"os",f:LS,n:"Pendulum Squat Pulses",rx:"3 x 5 to 10 s, about 40 to 50% load. Sit at the bottom and pulse 2 to 3 inches, fast",q:"Leave these out on a light day",b:1,sets:3,alts:["Smith Calf Iso Hold","Smith Iso Switch","Belt Squat Pulses","Leg Curl Pulses"]}]},
@@ -25,7 +34,8 @@ sun:{d:"Sun",n:"Leg Day",s:"Squat or lunge pattern first",b:[
   {id:"f6",g:10,b:1,n:"Hack Squat, 4 s Down",rx:"2 rounds of 6, heavy",q:"Leave this out on a light day",sets:2,alts:["Belt Squat, 4 s Down","Seated Leg Curl, 4 s Down"]},
   {id:"f12",g:10,n:"Leg Extension",rx:"2 rounds of 12, medium",sets:2,alts:["45 Degree Back Extension"]},
   {id:"f24",g:120,n:"Leg Extension, Light",rx:"2 rounds of 24, light",sets:2,alts:["Lying Leg Curl, Light"]}]},
- arms("Rear Delt Fly")]},
+ arms("Rear Delt Fly"),
+ prep("sun")]},
 mon:{d:"Mon",n:"Upper Body",s:"6 12 24 chest, then back",b:[
  {t:"Chest 6 12 24",core:1,sup:"Warm up on the incline first. Straight through all three, 10 s between moves. Rest 2 min, then go again until every box is ticked",ex:[
   {id:"c6",g:10,b:1,n:"Incline Barbell Bench",rx:"3 x 6",q:"3 x 12, light. Breathe out on the way up, never hold your breath",sets:3,alts:["Incline DB Press","Incline Machine Press","VOLTRA Incline SA Press"]},
@@ -38,7 +48,8 @@ mon:{d:"Mon",n:"Upper Body",s:"6 12 24 chest, then back",b:[
  {t:"Pump Chaser",sup:"Burnout. Light, no rest between the two, 45 s between rounds. 2 rounds",ex:[
   {id:"p1",g:1,f:["","reps"],n:"Push Up",rx:"2 x max reps",q:"2 easy sets, stop well short of failure",sets:2,alts:["Machine Chest Press, Light","Cable Fly, Light"]},
   {id:"p2",g:45,n:"Cable Face Pull",rx:"2 x 20 to 25",sets:2,alts:["Band Pull Apart","Rear Delt Fly","Seated Cable Row, Light"]}]},
- arms("Rear Delt Fly")]},
+ arms("Rear Delt Fly"),
+ prep("mon")]},
 tue:{d:"Tue",n:"Long Ride",s:"Easy Zone 2",ride:"tue",b:[]},
 wed:{d:"Wed",n:"Off Or Light",s:"Pick one, or nothing",b:[
  {t:"Hip Mobility",opt:1,ex:[
@@ -54,18 +65,20 @@ thu:{d:"Thu",n:"Total Body",s:"Heavy hinge first",b:[
   {id:"dp",b:1,n:"One Arm Dip",rx:"3 x 8 to 12 each side",q:"Swap for a pressdown or machine dip",sets:3,alts:["Machine Dip","Triceps Pressdown","Push Up"]},
   {id:"vr",n:"Seated V Sit One Arm Cable Row",rx:"3 x 12 each side",note:"Knee bent on the pulling side, other leg long.",sets:3,alts:["Bench Supported One Arm Row"]}]},
  {t:"Fast Legs",opt:1,ex:[{id:"fq",n:"Leg Extension, Fast Up",rx:"3 x 12 to 15, light and quick",sets:3,alts:["Goblet Squat, Fast Up","Belt Squat, Fast Up","VOLTRA Belt Squat, Damper"]}]},
- arms("Lateral Raise")]},
+ arms("Lateral Raise"),
+ prep("thu")]},
 fri:{d:"Fri",n:"Recovery Spin",s:"Very easy, legs just turning",ride:"fri",b:[]},
 sat:{d:"Sat",n:"Power Intervals",s:"Short, hard, seated",ride:"sat",b:[]}};
 const K=Object.keys(D);
 const PLYO=[["Calf Overcoming Iso, Pad On One Shoulder","Sub max hold",1],["Reach And Roll With Rotational Step","Med ball rolling",1],["MB Upper Body Roll","Med ball rolling",1],["Wide Stance Lateral Reach And Roll","Med ball rolling",2],["Handstand Iso","Sub max hold",2],["Tap To Wide Stance Squat","Tap drop",3],["Tap To Split Squat Drop","Tap drop",3],["1 Leg Squat Hop, Assisted If Needed","Medium tier",4],["Tap To Split Squat Switch","Deep tier",5],["Lateral Bound","Deep tier",5]];
 const ST=[
-["Holds And Easy Bike",["Iso hold at the ankle, knee and hip: 3 to 5 sets of 3 to 4 holds, 3 to 10 s","Hamstring hold on the roller, knees bent","Easy bike, walking, hip mobility"]],
-["Hard Pushes",["Iso push into something that won't move: 2 to 3 sets of 2 to 3 pushes, 3 s, max effort","Hamstring holds with longer legs","Bike power intervals: 8 s hard, 52 s easy"]],
-["Switches And Small Bounces",["Iso switch: 2 to 3 sets of 3 to 5, holding 2 to 3 s","Low pogos in place","Sled march, light"]],
-["Catches And First Jogs",["Iso catch: 3 to 5 sets of 6 to 8, light, 1 to 2 s","Assisted 1 leg squat hops","Walk and jog on the treadmill"]],
-["Deep Tier And Strides",["Split squat switches and lateral bounds","Steady runs, then relaxed strides","Sled drives"]],
-["Sprint And Cut",["Build up sprints, then full speed","Change of direction, planned then reactive","Back to competing"]]];
+["Long Pushes And Holds",["Monday: long, easy pushes at the ankle, knee and hip. 40 s at half effort, then 35 s at 60%","Thursday: ankle and hip holds, 10 to 20 s","Hamstring hold on the roller, knees bent","Easy bike, walking, hip mobility"]],
+["Hard Pushes",["Monday: the long pushes go to 3 rounds, up to 70%","Thursday: short, hard pushes. 5 s at 80%, 4 s at 85%, 3 s at 90%","Sunday: the holds move here, a bit heavier","Bike power intervals: 8 s hard, 52 s easy"]],
+["Switches And Small Bounces",["Thursday: hard pushes, then switches at the ankle and hip","Sunday: rapid pushes, 1 s, as fast as you can","Low pogos in place","Heavy sled march: 2 x 15 m, 1 min rest"]],
+["Catches And First Jogs",["Iso catch: 3 to 5 sets of 6 to 8, light, 1 to 2 s","Sled bounds: 2 x 15 m, 1 min rest","Assisted 1 leg squat hops","Walk and jog on the treadmill"]],
+["Deep Tier And Strides",["Resisted sprints, 15 m: 3 heavier, 2 lighter, 1 lightest, 90 s between sets","Split squat switches and lateral bounds","Steady runs, then relaxed strides"]],
+["Sprint And Cut",["Mach drills, dribbles and wicket runs, 40 to 50 m","Flying 20s with a 30 m build in: 5 reps, a bit faster each one, 90 s rest","Change of direction, planned then reactive","Back to competing"]]];
+const HOW=[["Why it works","When you sprint, your leg is a stiff spring. The foot is down for about a tenth of a second, so the joint barely moves. These train you to be strong and stiff in that exact position."],["Three joints","Ankle, knee and hip, each in the shape your leg makes when your foot is under you."],["Hold","You keep a weight still. Builds the base."],["Push","You push into something that won't move, so you pick how hard. Long and easy for tendons and recovery. Short and hard for strength. One second and fast for speed."],["Switch","You trade legs and stick it. Closest to a real step."],["Order","Isos first, then speed, then lifting. Long and easy after a hard day, short and fast when you're fresh."]];
 const ESD=[[60,30,8,52,10],[75,35,8,52,12],[90,40,10,50,8],[60,30,10,50,10]];
 const RF=[["time","Time","min"],["dist","Distance","km"],["avgw","Avg watts",""],["maxw","Max watts",""],["spd","Avg speed","km/h"],["cal","Calories",""],["rpm","Cadence","rpm"],["hr","Avg heart rate","bpm"],["reps","Reps that hit target",""]];
 const HOLD="Smith bar on your upper traps, ball of the foot straight under it, on a small ledge. Lift the other foot into a high knee. Working knee straight, ankle near neutral, heel locked in place. Keep breathing.",SW2="Same setup as the hold. Strike the free foot down fast into the same spot, whip the other leg up to high knee, then stick it dead still. Don't let the ankle give when you land.";
@@ -161,7 +174,8 @@ const FIG={
 "Biceps Curl":two(mk({E:[100,72],D:[104,96]}),mk({E:[102,71],D:[119,55]}),"Lower slow","Curl, elbow stays put",{top:DB,dn:800,up:1500}),
 "Split Squat":two(mk({H:[92,84],S:[93,42],N:[96,25],K1:[116,113],A1:[122,150],T1:[135,154],K2:[80,117],A2:[58,146],T2:[68,154],E:[94,65],D:[96,88]}),mk({H:[92,114],S:[94,72],N:[97,55],K1:[126,114],A1:[122,150],T1:[135,154],K2:[80,146],A2:[52,142],T2:[62,154],E:[95,95],D:[97,118]}),"Drive up","Straight down",{top:DB})};
 for(const[a,b]of[["Ankle Iso Hold","Smith Calf Iso Hold"],["Leg Extension, Light","Leg Extension"],["Leg Extension, Fast Up","Leg Extension"],["Lying Leg Curl, Light","Lying Leg Curl"]])FIG[a]=FIG[b];
-for(const j of["ankle","knee","hip"])for(const k of["hold","push","switch"])FIG[k+":"+j]=isoF(j,k);
+for(const j of["ankle","knee","hip"]){for(const k of["hold","push","switch"])FIG[k+":"+j]=isoF(j,k);const J=j[0].toUpperCase()+j.slice(1);for(const x of["",", Long",", Rapid"])FIG[J+" Iso Push"+x]=FIG["push:"+j];FIG[J+" Iso Switch"]=FIG["switch:"+j]}FIG["Hip Iso Hold, Long"]=FIG["hold:hip"];
+for(const x of["Ankle Iso Push","Ankle Iso Push, Long","Ankle Iso Push, Rapid"])VID[x]=["OwzsWbzXy8k","Dr Alex Natera","0:16"];VID["Ankle Iso Switch"]=VID["Smith Iso Switch"];
 const figBox=n=>`<div class="figw"><svg class="figs" data-fig="${esc(n)}" viewBox="0 -18 200 182" role="img" aria-label="${esc(n)}, moving demo"></svg><p class="figl"></p></div>`;
 let fr=0,f0=0,fn="";
 const still=matchMedia("(prefers-reduced-motion:reduce)");
